@@ -1,0 +1,46 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: maven }
+      - name: Build and test (AI is mocked; no database needed)
+        run: ./mvnw -B verify
+        working-directory: backend
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21', cache: maven }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - name: Start backend (static-only, no API key)
+        run: |
+          ./mvnw -B -q -DskipTests package
+          nohup java -jar target/ai-code-review-1.0.0.jar > /tmp/backend.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://localhost:8080/api/v1/health && break || sleep 2; done
+        working-directory: backend
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: frontend
+      - name: Start frontend dev server and run E2E
+        run: |
+          nohup npm run dev > /tmp/frontend.log 2>&1 &
+          npx wait-on http://localhost:5173 || sleep 10
+          npx playwright test
+        working-directory: frontend

@@ -1,0 +1,70 @@
+import {test,expect} from '@playwright/test'
+
+test('multi-file import, edit, switch, rename and ZIP round trip',async({page})=>{
+  await page.goto('/')
+  await page.getByLabel('Source input').selectOption('Multiple Files')
+  await page.getByLabel('Upload Java files').setInputFiles(['Alpha','Beta'].map(n=>({name:n+'.java',mimeType:'text/plain',buffer:Buffer.from('class '+n+' {}')})))
+  const explorer=page.getByRole('complementary',{name:'File explorer'})
+  await explorer.getByRole('button',{name:'Beta.java',exact:true}).click()
+  await page.locator('.monaco-editor .view-lines').click()
+  await page.keyboard.press('Control+End')
+  await page.keyboard.type(' // retained')
+  await explorer.getByRole('button',{name:'Alpha.java',exact:true}).click()
+  await explorer.getByRole('button',{name:/Beta.java/}).click()
+  await expect(page.locator('.monaco-editor .view-lines')).toContainText('retained')
+  await page.getByLabel('Rename file').click()
+  await page.getByLabel('Relative file path').fill('src/Beta.java')
+  await page.getByRole('button',{name:'Save',exact:true}).click()
+  const download=page.waitForEvent('download')
+  await page.getByRole('button',{name:'Download project ZIP'}).click()
+  const path=await (await download).path()
+  await page.getByLabel('Source input').selectOption('ZIP Project')
+  page.once('dialog',d=>d.accept())
+  await page.getByLabel('Upload ZIP').setInputFiles({name:'edited.zip',mimeType:'application/zip',buffer:await (await import('node:fs/promises')).readFile(path!)})
+  await expect(page.getByText(/edited.zip · 2 files/)).toBeVisible()
+  await explorer.getByRole('button',{name:'Beta.java',exact:true}).click()
+  await expect(page.locator('.monaco-editor .view-lines')).toContainText('retained')
+})
+
+test('folder import discovers nested Java files',async({page})=>{
+  await page.goto('/')
+  await page.getByLabel('Source input').selectOption('ZIP Project')
+  await page.getByLabel('Upload folder').setInputFiles('../samples/projects/CleanLibrary')
+  await expect(page.getByRole('complementary',{name:'File explorer'}).getByRole('button',{name:'Book.java',exact:true})).toBeVisible()
+})
+
+test('translator renders a multi-file provider response and exports code',async({page})=>{
+  await page.route('**/api/v1/system/capabilities',async route=>{
+    const res=await route.fetch();const data=await res.json();data.ai.available=true
+    await route.fulfill({json:data})
+  })
+  await page.route('**/api/v1/translations',async route=>{
+    const body=route.request().postDataJSON()
+    expect(body.files.length).toBe(2)
+    await route.fulfill({json:{id:'mock',status:'COMPLETED',total:2,processed:2,failures:[],results:body.files.map((f:{path:string})=>({
+      originalFilename:f.path,translatedFilename:f.path.replace(/\.py$/,'.rs'),sourceLanguage:'python',targetLanguage:'rust',translatedCode:'fn main() {}',summary:'Mock response for the UI test',changes:[],dependencies:[],unsupported:[],differences:[],warnings:[],limitations:[],identifierMap:{}
+    }))}})
+  })
+  await page.goto('/translator')
+  await page.getByLabel('Load translation sample').selectOption('python')
+  await page.getByLabel('Target language').selectOption('rust')
+  await page.getByLabel('Translation scope').selectOption('all')
+  await page.getByRole('button',{name:'Translate 2 files'}).click()
+  await expect(page.getByText('Mock response for the UI test')).toBeVisible()
+  const download=page.waitForEvent('download')
+  await page.getByRole('button',{name:'Download all ZIP'}).click()
+  expect((await download).suggestedFilename()).toMatch(/\.zip$/)
+})
+test('imports a public GitHub branch and opens a project file', async ({page})=>{
+  test.skip(!process.env.VERFES_TEST_GITHUB,'Set VERFES_TEST_GITHUB=1 to run the live public import')
+  await page.goto('/')
+  await page.getByLabel('Source input').selectOption('GitHub Repository')
+  await page.getByLabel('Public GitHub repository URL').fill('https://github.com/spring-guides/gs-rest-service')
+  await page.getByRole('button',{name:'Load branches'}).click()
+  await expect(page.getByLabel('Repository branch')).toHaveValue('main',{timeout:30000})
+  await page.getByRole('button',{name:'Import repository'}).click()
+  await expect(page.getByText(/spring-guides\/gs-rest-service ·/)).toBeVisible({timeout:45000})
+  await page.getByLabel('Search files').fill('GreetingController.java')
+  await page.getByRole('complementary',{name:'File explorer'}).getByRole('button',{name:'GreetingController.java',exact:true}).first().click()
+  await expect(page.locator('.monaco-editor .view-lines')).toContainText('GreetingController')
+})

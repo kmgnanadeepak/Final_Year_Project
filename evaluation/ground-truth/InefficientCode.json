@@ -1,0 +1,32 @@
+{
+  "file": "InefficientCode.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 8,
+      "endLine": 8,
+      "category": "PERFORMANCE",
+      "ruleHints": [
+        "UseStringBufferForStringAppends"
+      ],
+      "description": "String concatenation in a loop"
+    },
+    {
+      "startLine": 17,
+      "endLine": 17,
+      "category": "PERFORMANCE",
+      "ruleHints": [],
+      "description": "O(n^2) duplicate detection with list.contains"
+    },
+    {
+      "startLine": 26,
+      "endLine": 26,
+      "category": "PERFORMANCE",
+      "ruleHints": [
+        "StringInstantiation"
+      ],
+      "description": "Unnecessary String instantiation"
+    }
+  ]
+}

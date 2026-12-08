@@ -1,0 +1,4 @@
+app:
+  history-path: ${java.io.tmpdir}/verfes-test-${random.uuid}-reports
+  ai: {enabled: true, api-key: ""}
+  review: {reviews-per-minute: 1000, max-stored: 3, ttl-minutes: 60}

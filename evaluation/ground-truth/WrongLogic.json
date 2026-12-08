@@ -1,0 +1,46 @@
+{
+  "file": "WrongLogic.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 3,
+      "endLine": 3,
+      "category": "LOGICAL_BUG",
+      "ruleHints": [],
+      "description": "isEven returns true for odd numbers"
+    },
+    {
+      "startLine": 7,
+      "endLine": 7,
+      "category": "LOGICAL_BUG",
+      "ruleHints": [],
+      "description": "Adults are 18 or older; boundary uses > instead of >="
+    },
+    {
+      "startLine": 14,
+      "endLine": 14,
+      "category": "LOGICAL_BUG",
+      "ruleHints": [
+        "UseEqualsToCompareStrings",
+        "CompareObjectsWithEquals",
+        "AST_STRING_IDENTITY_COMPARISON"
+      ],
+      "description": "String compared with == instead of equals"
+    },
+    {
+      "startLine": 18,
+      "endLine": 19,
+      "category": "LOGICAL_BUG",
+      "ruleHints": [],
+      "description": "max returns b in both branches"
+    },
+    {
+      "startLine": 25,
+      "endLine": 25,
+      "category": "LOGICAL_BUG",
+      "ruleHints": [],
+      "description": "Condition can never be true"
+    }
+  ]
+}

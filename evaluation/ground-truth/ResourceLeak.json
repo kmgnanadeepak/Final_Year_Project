@@ -1,0 +1,25 @@
+{
+  "file": "ResourceLeak.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 7,
+      "endLine": 8,
+      "category": "RESOURCE_MANAGEMENT",
+      "ruleHints": [
+        "CloseResource"
+      ],
+      "description": "Reader is never closed in firstLine"
+    },
+    {
+      "startLine": 14,
+      "endLine": 15,
+      "category": "RESOURCE_MANAGEMENT",
+      "ruleHints": [
+        "CloseResource"
+      ],
+      "description": "Reader leaks if readLine throws; close() is not in finally/try-with-resources"
+    }
+  ]
+}

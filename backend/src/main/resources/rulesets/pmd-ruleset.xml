@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<ruleset name="AI Code Review curated PMD ruleset" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+  <description>Curated, low-noise PMD 7 ruleset: error-prone code, resource handling, unused code, performance, selected design/complexity and security rules.</description>
+  <rule ref="category/java/errorprone.xml">
+    <exclude name="AvoidDuplicateLiterals"/>
+    <exclude name="MissingSerialVersionUID"/>
+    <exclude name="AvoidLiteralsInIfCondition"/>
+    <exclude name="UseProperClassLoader"/>
+    <exclude name="TestClassWithoutTestCases"/>
+  </rule>
+  <rule ref="category/java/bestpractices.xml">
+    <exclude name="GuardLogStatement"/>
+    <exclude name="ArrayIsStoredDirectly"/>
+    <exclude name="MethodReturnsInternalArray"/>
+    <exclude name="AccessorMethodGeneration"/>
+    <exclude name="AccessorClassGeneration"/>
+    <exclude name="OneDeclarationPerLine"/>
+    <exclude name="UseVarargs"/>
+    <exclude name="ForLoopVariableCount"/>
+    <exclude name="AvoidReassigningLoopVariables"/>
+    <exclude name="LooseCoupling"/>
+    <exclude name="SystemPrintln"/>
+    <exclude name="PreserveStackTrace"/>
+  </rule>
+  <rule ref="category/java/performance.xml">
+    <exclude name="RedundantFieldInitializer"/>
+    <exclude name="AvoidFileStream"/>
+    <exclude name="UseArraysAsList"/>
+    <exclude name="OptimizableToArrayCall"/>
+  </rule>
+  <rule ref="category/java/security.xml"/>
+  <rule ref="category/java/design.xml/CyclomaticComplexity">
+    <properties><property name="methodReportLevel" value="10"/><property name="classReportLevel" value="80"/></properties>
+  </rule>
+  <rule ref="category/java/design.xml/CognitiveComplexity"><properties><property name="reportLevel" value="15"/></properties></rule>
+  <rule ref="category/java/design.xml/NPathComplexity"/>
+  <rule ref="category/java/design.xml/ExcessiveParameterList"/>
+  <rule ref="category/java/design.xml/SimplifyBooleanReturns"/>
+  <rule ref="category/java/design.xml/AvoidThrowingRawExceptionTypes"/>
+  <rule ref="category/java/design.xml/AvoidThrowingNullPointerException"/>
+  <rule ref="category/java/design.xml/SingularField"/>
+  <rule ref="category/java/design.xml/AvoidRethrowingException"/>
+  <rule ref="category/java/design.xml/SwitchDensity"/>
+  <rule ref="category/java/codestyle.xml/UnnecessaryReturn"/>
+  <rule ref="category/java/codestyle.xml/UnnecessaryLocalBeforeReturn"/>
+  <rule ref="category/java/codestyle.xml/UnnecessaryFullyQualifiedName"/>
+  <rule ref="category/java/codestyle.xml/ControlStatementBraces"/>
+</ruleset>

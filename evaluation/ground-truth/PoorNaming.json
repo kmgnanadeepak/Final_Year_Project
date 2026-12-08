@@ -1,0 +1,52 @@
+{
+  "file": "PoorNaming.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 1,
+      "endLine": 1,
+      "category": "STYLE",
+      "ruleHints": [
+        "AvoidStarImport"
+      ],
+      "description": "Star import"
+    },
+    {
+      "startLine": 4,
+      "endLine": 4,
+      "category": "STYLE",
+      "ruleHints": [
+        "ConstantName"
+      ],
+      "description": "Constant should be UPPER_SNAKE_CASE"
+    },
+    {
+      "startLine": 5,
+      "endLine": 5,
+      "category": "STYLE",
+      "ruleHints": [
+        "MemberName"
+      ],
+      "description": "Field should be camelCase"
+    },
+    {
+      "startLine": 7,
+      "endLine": 7,
+      "category": "STYLE",
+      "ruleHints": [
+        "MethodName"
+      ],
+      "description": "Method should be camelCase"
+    },
+    {
+      "startLine": 14,
+      "endLine": 14,
+      "category": "STYLE",
+      "ruleHints": [
+        "LineLength"
+      ],
+      "description": "Line exceeds 120 characters"
+    }
+  ]
+}

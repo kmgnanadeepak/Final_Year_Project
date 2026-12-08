@@ -1,0 +1,112 @@
+[
+  {
+    "file": "NullPointerRisk.java",
+    "title": "Null pointer risks",
+    "expected": [
+      "Map.get may return null for unknown users; nickname.length() throws NullPointerException",
+      "shout() dereferences a parameter that main passes as null"
+    ]
+  },
+  {
+    "file": "DivisionByZero.java",
+    "title": "Division by zero",
+    "expected": [
+      "Division by zero (ArithmeticException) when the list is empty",
+      "Division by zero when total is 0",
+      "Integer division by literal zero"
+    ]
+  },
+  {
+    "file": "OffByOneLoop.java",
+    "title": "Off-by-one loops",
+    "expected": [
+      "Loop bound <= length causes ArrayIndexOutOfBoundsException",
+      "Loop starts at 1 so element 0 is never copied"
+    ]
+  },
+  {
+    "file": "WrongLogic.java",
+    "title": "Incorrect conditions and return values",
+    "expected": [
+      "isEven returns true for odd numbers",
+      "Adults are 18 or older; boundary uses > instead of >=",
+      "String compared with == instead of equals",
+      "max returns b in both branches",
+      "Condition can never be true"
+    ]
+  },
+  {
+    "file": "ResourceLeak.java",
+    "title": "Resource leaks",
+    "expected": [
+      "Reader is never closed in firstLine",
+      "Reader leaks if readLine throws; close() is not in finally/try-with-resources"
+    ]
+  },
+  {
+    "file": "SwallowedExceptions.java",
+    "title": "Swallowed exceptions",
+    "expected": [
+      "Empty catch block hides parse failures",
+      "Catch block ignores every exception",
+      "Original exception cause is lost"
+    ]
+  },
+  {
+    "file": "UnusedCode.java",
+    "title": "Unused variables and members",
+    "expected": [
+      "Unused local variable temp",
+      "Unused local variable note",
+      "Unused local variable names",
+      "Unused private field label",
+      "Unused private method helper"
+    ]
+  },
+  {
+    "file": "PoorNaming.java",
+    "title": "Naming and formatting violations",
+    "expected": [
+      "Star import",
+      "Constant should be UPPER_SNAKE_CASE",
+      "Field should be camelCase",
+      "Method should be camelCase",
+      "Line exceeds 120 characters"
+    ]
+  },
+  {
+    "file": "InefficientCode.java",
+    "title": "Performance inefficiencies",
+    "expected": [
+      "String concatenation in a loop",
+      "O(n^2) duplicate detection with list.contains",
+      "Unnecessary String instantiation"
+    ]
+  },
+  {
+    "file": "SecurityIssues.java",
+    "title": "Security vulnerabilities",
+    "expected": [
+      "Hard-coded database password",
+      "SQL injection through string concatenation",
+      "Path traversal through unvalidated file name"
+    ]
+  },
+  {
+    "file": "BankAccount.java",
+    "title": "Multiple combined issues",
+    "expected": [
+      "Withdraw succeeds only when the amount exceeds the balance (inverted condition)",
+      "Off-by-one: history.get(size) throws IndexOutOfBoundsException",
+      "Division by zero for empty history",
+      "last may be null when history is empty"
+    ]
+  },
+  {
+    "file": "CleanCode.java",
+    "title": "Clean code (control sample)",
+    "expected": [
+      "No intentional defects. A good analysis should report little or nothing."
+    ]
+  }
+]

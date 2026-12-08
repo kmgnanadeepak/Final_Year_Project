@@ -1,0 +1,35 @@
+{
+  "file": "SwallowedExceptions.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 5,
+      "endLine": 5,
+      "category": "BEST_PRACTICE",
+      "ruleHints": [
+        "EmptyCatchBlock"
+      ],
+      "description": "Empty catch block hides parse failures"
+    },
+    {
+      "startLine": 13,
+      "endLine": 13,
+      "category": "BEST_PRACTICE",
+      "ruleHints": [
+        "EmptyCatchBlock"
+      ],
+      "description": "Catch block ignores every exception"
+    },
+    {
+      "startLine": 25,
+      "endLine": 25,
+      "category": "BEST_PRACTICE",
+      "ruleHints": [
+        "PreserveStackTrace",
+        "AvoidLosingExceptionInformation"
+      ],
+      "description": "Original exception cause is lost"
+    }
+  ]
+}

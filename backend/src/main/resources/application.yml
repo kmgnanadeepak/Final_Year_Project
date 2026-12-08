@@ -1,0 +1,21 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${BACKEND_PORT:8080}
+  error: {include-message: never, include-stacktrace: never}
+spring:
+  application.name: ai-code-review
+  # Optional: a .env file (KEY=VALUE lines) in the project root or backend folder is read automatically; real environment variables win.
+  config.import: "optional:file:../.env[.properties],optional:file:./.env[.properties]"
+  servlet.multipart.max-file-size: 16MB
+  servlet.multipart.max-request-size: 17MB
+springdoc.swagger-ui.path: /swagger-ui.html
+app:
+  version: 1.0.0
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  limits: {max-source-chars: 200000, max-source-bytes: 262144, max-lines: 5000, max-line-length: 2000, max-brace-depth: 60, max-ast-nodes: 150000}
+  static-analysis: {enabled-analyzers: "pmd,checkstyle,ast", timeout-seconds: 30, max-pool-size: 4}
+  history-path: ${VERFES_HISTORY_DIR:${user.home}/.verfes/reports}
+  # Worker cache: at most max-stored are kept, each for at most ttl-minutes (oldest evicted first).
+  review: {worker-threads: 2, queue-capacity: 20, reviews-per-minute: 10, stale-after-minutes: 15, max-stored: 20, ttl-minutes: 60}
+  ai: {enabled: true, api-key: "${GEMINI_API_KEY:}", model: "${AI_MODEL:gemini-flash-lite-latest}", temperature: 0.1, max-output-tokens: 8192, timeout-seconds: 60, max-retries: 2, retry-backoff-ms: 2000, max-response-chars: 100000, full-source-max-chars: 14000, context-max-chars: 24000, prompt-version: v1}
+  evaluation: {enabled: true, dataset-path: "${EVALUATION_PATH:../evaluation}", ai-delay-ms: 2000, tolerance-lines: 2, min-severity: LOW, max-stored: 20}

@@ -1,0 +1,21 @@
+{
+  "file": "NullPointerRisk.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 14,
+      "endLine": 14,
+      "category": "RUNTIME_ERROR",
+      "ruleHints": [],
+      "description": "Map.get may return null for unknown users; nickname.length() throws NullPointerException"
+    },
+    {
+      "startLine": 18,
+      "endLine": 18,
+      "category": "RUNTIME_ERROR",
+      "ruleHints": [],
+      "description": "shout() dereferences a parameter that main passes as null"
+    }
+  ]
+}

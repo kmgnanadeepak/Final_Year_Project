@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme colors */
+    --background: 210 25% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --sidebar-bg: 222 30% 96%;
+    --panel-bg: 222 28% 95%;
+    --editor-bg: 222 25% 93%;
+    --elevated-bg: 222 20% 92%;
+    --input-bg: 222 22% 94%;
+    --border: 214 20% 89%;
+    --muted: 214 25% 95%;
+    --muted-foreground: 215 14% 40%;
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+    --ai: 24 95% 48%;
+    --navy: 222 60% 14%;
+    --analyze-btn: 24 95% 48%;
+    --sev-critical: 0 75% 38%;
+    --sev-high: 0 78% 52%;
+    --sev-medium: 32 95% 46%;
+    --sev-low: 217 85% 52%;
+    --sev-info: 215 12% 50%;
+    --ok: 142 62% 34%;
+  }
+  .dark {
+    /* Dark theme colors - matching reference image */
+    --background: 222 48% 8%;  /* #0B101D */
+    --foreground: 210 25% 96%;  /* #F1F5F9 */
+    --card: 222 44% 10%;  /* #101827 */
+    --sidebar-bg: 222 50% 7%;  /* #090F1C */
+    --panel-bg: 222 44% 10%;  /* #101827 */
+    --editor-bg: 222 46% 9%;  /* #0D121C */
+    --elevated-bg: 222 40% 12%;  /* #151E2E */
+    --input-bg: 222 42% 11%;  /* #111B2C */
+    --border: 217 32% 25%;  /* #28364D */
+    --muted: 222 40% 15%;
+    --muted-foreground: 215 16% 66%;  /* #8491A7 */
+    --primary: 217 91% 60%;  /* #2563EB */
+    --primary-foreground: 222 47% 8%;
+    --ai: 24 95% 58%;  /* #F97316 */
+    --navy: 222 60% 6%;
+    --analyze-btn: 25 95% 55%;  /* #FF7A18 */
+    --sev-critical: 0 80% 58%;  /* #EF4444 */
+    --sev-high: 0 85% 64%;  /* #EF4444 */
+    --sev-medium: 36 95% 56%;  /* #F59E0B */
+    --sev-low: 213 90% 66%;  /* #3B82F6 */
+    --sev-info: 215 14% 62%;  /* #94A3B8 */
+    --ok: 142 55% 48%;  /* #22C55E */
+  }
+  * { @apply border-border; }
+  html, body, #root { height: 100dvh; min-height: 0; overflow: hidden; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background; }
+}
+
+.highlight-line { background: hsl(var(--ai) / 0.18); border-left: 3px solid hsl(var(--ai)); }
+.mono-pre { @apply font-mono text-xs leading-relaxed whitespace-pre-wrap break-words; }
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border) / 0.5); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--border) / 0.8); }
+
+/* Native select styling for dark mode */
+.dark select {
+  background-color: hsl(var(--input-bg));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+}
+
+.dark select option {
+  background-color: hsl(var(--input-bg));
+  color: hsl(var(--foreground));
+}
+
+.dark select:hover {
+  background-color: hsl(var(--elevated-bg));
+}
+

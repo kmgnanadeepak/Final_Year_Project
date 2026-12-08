@@ -1,0 +1,58 @@
+{
+  "file": "UnusedCode.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 9,
+      "endLine": 9,
+      "category": "CODE_SMELL",
+      "ruleHints": [
+        "UnusedLocalVariable",
+        "UnusedAssignment",
+        "AST_UNUSED_LOCAL_VARIABLE"
+      ],
+      "description": "Unused local variable temp"
+    },
+    {
+      "startLine": 11,
+      "endLine": 11,
+      "category": "CODE_SMELL",
+      "ruleHints": [
+        "UnusedLocalVariable",
+        "UnusedAssignment",
+        "AST_UNUSED_LOCAL_VARIABLE"
+      ],
+      "description": "Unused local variable note"
+    },
+    {
+      "startLine": 12,
+      "endLine": 12,
+      "category": "CODE_SMELL",
+      "ruleHints": [
+        "UnusedLocalVariable",
+        "UnusedAssignment",
+        "AST_UNUSED_LOCAL_VARIABLE"
+      ],
+      "description": "Unused local variable names"
+    },
+    {
+      "startLine": 6,
+      "endLine": 6,
+      "category": "CODE_SMELL",
+      "ruleHints": [
+        "UnusedPrivateField"
+      ],
+      "description": "Unused private field label"
+    },
+    {
+      "startLine": 16,
+      "endLine": 16,
+      "category": "CODE_SMELL",
+      "ruleHints": [
+        "UnusedPrivateMethod"
+      ],
+      "description": "Unused private method helper"
+    }
+  ]
+}

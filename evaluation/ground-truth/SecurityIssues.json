@@ -1,0 +1,32 @@
+{
+  "file": "SecurityIssues.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 8,
+      "endLine": 8,
+      "category": "SECURITY",
+      "ruleHints": [
+        "AST_HARDCODED_CREDENTIAL"
+      ],
+      "description": "Hard-coded database password"
+    },
+    {
+      "startLine": 12,
+      "endLine": 12,
+      "category": "SECURITY",
+      "ruleHints": [
+        "AST_SQL_STRING_CONCATENATION"
+      ],
+      "description": "SQL injection through string concatenation"
+    },
+    {
+      "startLine": 16,
+      "endLine": 16,
+      "category": "SECURITY",
+      "ruleHints": [],
+      "description": "Path traversal through unvalidated file name"
+    }
+  ]
+}

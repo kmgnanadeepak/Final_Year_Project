@@ -1,0 +1,23 @@
+{
+  "file": "OffByOneLoop.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 4,
+      "endLine": 4,
+      "category": "LOGICAL_BUG",
+      "ruleHints": [
+        "AST_LOOP_BOUND_OFF_BY_ONE"
+      ],
+      "description": "Loop bound <= length causes ArrayIndexOutOfBoundsException"
+    },
+    {
+      "startLine": 12,
+      "endLine": 12,
+      "category": "LOGICAL_BUG",
+      "ruleHints": [],
+      "description": "Loop starts at 1 so element 0 is never copied"
+    }
+  ]
+}

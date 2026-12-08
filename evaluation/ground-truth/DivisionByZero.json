@@ -1,0 +1,30 @@
+{
+  "file": "DivisionByZero.java",
+  "annotationSource": "AUTO_GENERATED",
+  "reviewedBy": null,
+  "issues": [
+    {
+      "startLine": 9,
+      "endLine": 9,
+      "category": "RUNTIME_ERROR",
+      "ruleHints": [],
+      "description": "Division by zero (ArithmeticException) when the list is empty"
+    },
+    {
+      "startLine": 13,
+      "endLine": 13,
+      "category": "RUNTIME_ERROR",
+      "ruleHints": [],
+      "description": "Division by zero when total is 0"
+    },
+    {
+      "startLine": 17,
+      "endLine": 17,
+      "category": "RUNTIME_ERROR",
+      "ruleHints": [
+        "AST_DIVISION_BY_ZERO"
+      ],
+      "description": "Integer division by literal zero"
+    }
+  ]
+}

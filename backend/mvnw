@@ -1,0 +1,16 @@
+#!/bin/sh
+# Minimal Maven wrapper (no wrapper jar needed): uses `mvn` from PATH if present, otherwise downloads Apache Maven once into ~/.m2/wrapper.
+set -e
+MAVEN_VERSION=3.9.9
+if command -v mvn >/dev/null 2>&1; then exec mvn "$@"; fi
+DIR="${HOME}/.m2/wrapper/apache-maven-${MAVEN_VERSION}"
+if [ ! -x "${DIR}/bin/mvn" ]; then
+  echo "Downloading Apache Maven ${MAVEN_VERSION}..." >&2
+  mkdir -p "${HOME}/.m2/wrapper"
+  TMP="$(mktemp)"
+  URL="https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz"
+  if command -v curl >/dev/null 2>&1; then curl -fsSL "$URL" -o "$TMP"; else wget -q "$URL" -O "$TMP"; fi
+  tar -xzf "$TMP" -C "${HOME}/.m2/wrapper"
+  rm -f "$TMP"
+fi
+exec "${DIR}/bin/mvn" "$@"
