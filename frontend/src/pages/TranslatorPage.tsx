@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeftRight, Download, Files, Languages, Upload } from 'lucide-react'
+import { ArrowLeftRight, Download, Files, Languages, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Select } from '@/components/ui/misc'
 import { CodeEditor } from '@/features/review/CodeEditor'
@@ -28,6 +28,7 @@ export default function TranslatorPage() {
   const [job,setJob] = useState<Job|null>(draft.job), [sending,setSending] = useState(false)
   const [split,setSplit] = useState(50), [message,setMessage] = useState('')
   const [scope,setScope] = useState('current')
+  const [showDetailsOverlay,setShowDetailsOverlay] = useState(false)
   const row = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null)
   const caps = useCapabilities(), toast = useToast()
   const registry = useQuery({queryKey:['translationLanguages'],queryFn:translator.languages,staleTime:Infinity})
@@ -57,6 +58,11 @@ export default function TranslatorPage() {
     },700)
     return ()=>{disposed = true; window.clearTimeout(timer)}
   },[job])
+  useEffect(()=>{
+    const handleEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowDetailsOverlay(false) }
+    window.addEventListener('keydown', handleEscape)
+    return () => window.removeEventListener('keydown', handleEscape)
+  },[])
 
   function updateSource(update: Partial<SourceFile>) { setFiles(prev=>prev.map(f=>f.path===source.path?{...f,...update}:f)) }
   function add(items: SourceFile[]) {
@@ -196,10 +202,29 @@ export default function TranslatorPage() {
           <Button size="sm" disabled={!output || !available || busy || !files.some(f=>f.path===output.originalFilename)} onClick={()=>void translate(true)}>Regenerate</Button>
           <Button size="sm" disabled={!output} onClick={()=>output && copy(output.translatedCode)}>Copy</Button>
           <Button size="icon" aria-label="Download translated source" disabled={!output} onClick={()=>output && downloadText(output.translatedFilename.split('/').pop()!,output.translatedCode)}><Download size={15}/></Button>
+          <Button size="sm" disabled={!output} onClick={()=>setShowDetailsOverlay(true)}>View Details</Button>
         </header>
         {outputs.length>0 && <div className="flex max-h-28 shrink-0 flex-wrap gap-1 overflow-auto border-b p-1">{outputs.map(o=><Button key={o.translatedFilename} size="sm" variant={o===output?'outline':'ghost'} onClick={()=>setOutputPath(o.translatedFilename)}>{o.translatedFilename}{o.edited?' •':''}</Button>)}</div>}
-        <div className="min-h-0 flex-1"><CodeEditor key={output?.translatedFilename ?? 'blank'} language={editorLanguage(output?.targetLanguage ?? target)} value={output?.translatedCode ?? ''} readOnly={!output || busy} onChange={code=>setOutputs(prev=>prev.map(o=>o===output?{...o,translatedCode:code,edited:true}:o))}/></div>
-        {output && <TranslationDetails report={output}/>}
+        <div className="min-h-0 flex-1 relative">
+          <CodeEditor key={output?.translatedFilename ?? 'blank'} language={editorLanguage(output?.targetLanguage ?? target)} value={output?.translatedCode ?? ''} readOnly={!output || busy} onChange={code=>setOutputs(prev=>prev.map(o=>o===output?{...o,translatedCode:code,edited:true}:o))}/>
+          {showDetailsOverlay && output && <div className="absolute inset-0 z-10 flex flex-col overflow-hidden rounded-lg bg-card">
+            <div className="flex items-center justify-between border-b p-2">
+              <h3 className="text-sm font-semibold">Translation Details</h3>
+              <Button size="icon" aria-label="Close details" onClick={()=>setShowDetailsOverlay(false)}><X size={16}/></Button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-3 text-sm">
+              <p className="mb-2">{output.summary}</p>
+              {[
+                ['Language-specific changes',output.changes],['Required dependencies',output.dependencies],
+                ['Unsupported constructs',output.unsupported],['Behavioral differences',output.differences],
+                ['Warnings',output.warnings],['Limitations',output.limitations],
+              ].filter(([,items])=>items.length).map(([label,items])=><div key={label} className="mb-3">
+                <h4 className="mb-1 font-medium">{label}</h4>
+                <ul className="list-disc pl-5 text-muted-foreground">{items.map((item,i)=><li key={i}>{item}</li>)}</ul>
+              </div>)}
+            </div>
+          </div>}
+        </div>
         {outputs.length>0 && <div className="flex flex-wrap gap-2 border-t p-2"><Button size="sm" onClick={()=>void zip(false)}>Download selected ZIP</Button><Button size="sm" onClick={()=>void zip(true)}>Download all ZIP</Button></div>}
       </section>
     </div>

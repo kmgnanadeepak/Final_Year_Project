@@ -6,8 +6,8 @@ spring:
   application.name: ai-code-review
   # Optional: a .env file (KEY=VALUE lines) in the project root or backend folder is read automatically; real environment variables win.
   config.import: "optional:file:../.env[.properties],optional:file:./.env[.properties]"
-  servlet.multipart.max-file-size: 16MB
-  servlet.multipart.max-request-size: 17MB
+  servlet.multipart.max-file-size: 100MB
+  servlet.multipart.max-request-size: 120MB
 springdoc.swagger-ui.path: /swagger-ui.html
 app:
   version: 1.0.0
